@@ -1,8 +1,15 @@
 <?php
 
-use Illuminate\Foundation\Inspiring;
-use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Schedule;
 
-Artisan::command('inspire', function () {
-    $this->comment(Inspiring::quote());
-})->purpose('Display an inspiring quote');
+/*
+|--------------------------------------------------------------------------
+| Penjadwalan Tugas
+|--------------------------------------------------------------------------
+|
+| Jalankan `php artisan schedule:work` (development) atau pasang cron
+| `* * * * * php artisan schedule:run` di server produksi.
+|
+*/
+
+Schedule::command('attendance:mark-absent')->weekdays()->dailyAt('23:55');
