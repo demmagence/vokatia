@@ -1,5 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="112" fill="#0d9488"/>
-  <path d="M256 120 76 206l180 86 148-71v104h32V206L256 120Z" fill="#fff"/>
-  <path d="M152 262v66c0 30 47 58 104 58s104-28 104-58v-66l-104 50-104-50Z" fill="#ccfbf1"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <rect width="512" height="512" rx="112" fill="#0E2623"/>
+  <g transform="translate(56 56) scale(5)">
+    <polygon points="10,24 26,18 40,68 18,46" fill="#0B7A6C"/>
+    <polygon points="70,24 54,18 40,68 62,46" fill="#2DD4BF"/>
+    <polygon points="26,18 35,34 40,68" fill="#46B6A7"/>
+    <polygon points="54,18 45,34 40,68" fill="#99F6E4"/>
+    <polygon points="18,46 40,68 32,48" fill="#096156"/>
+    <polygon points="40,10 47,20 40,29 33,20" fill="#FBBF24"/>
+  </g>
 </svg>

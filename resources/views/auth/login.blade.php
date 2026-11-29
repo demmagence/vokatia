@@ -21,9 +21,7 @@
 
         <div class="relative mx-auto max-w-3xl px-4 pt-10 pb-20 text-center sm:px-6">
             <div class="inline-flex items-center gap-3">
-                <span class="flex size-10 items-center justify-center rounded-lg bg-brand-600 text-white">
-                    <x-heroicon-s-academic-cap class="size-6" />
-                </span>
+                <x-brand-logo class="size-10 shrink-0" />
                 <span class="font-display text-2xl font-bold tracking-tight text-white">Vokatia</span>
             </div>
             <h1 class="font-display mt-5 text-3xl leading-tight font-bold tracking-[-0.03em] text-white sm:text-4xl">

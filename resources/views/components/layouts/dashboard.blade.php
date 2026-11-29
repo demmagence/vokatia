@@ -53,9 +53,7 @@
     <aside :class="sidebar ? 'translate-x-0' : '-translate-x-full'"
            class="fixed inset-y-0 left-0 z-40 flex w-68 -translate-x-full flex-col bg-forest text-white transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] lg:translate-x-0">
         <div class="flex h-16 items-center gap-3 border-b border-white/10 px-5">
-            <span class="flex size-9 items-center justify-center rounded-lg bg-brand-600 text-white">
-                <x-heroicon-s-academic-cap class="size-5" />
-            </span>
+            <x-brand-logo class="size-9 shrink-0" />
             <div class="min-w-0 leading-tight">
                 <p class="font-display truncate text-lg font-bold tracking-tight text-white">Vokatia</p>
                 <p class="truncate text-[0.75rem] text-[#94b5af]">{{ config('vokatia.school_name') }}</p>
