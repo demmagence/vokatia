@@ -12,8 +12,8 @@
                 <x-heroicon-o-exclamation-triangle class="size-5" />
             </span>
             <div>
-                <h2 id="{{ $id }}-title" class="text-base font-semibold text-slate-900">{{ $title }}</h2>
-                <p class="mt-1 text-sm text-slate-500">{{ $message }}</p>
+                <h2 id="{{ $id }}-title" class="font-display text-base font-semibold text-ink">{{ $title }}</h2>
+                <p class="mt-1 text-[0.875rem] text-ink-muted">{{ $message }}</p>
             </div>
         </div>
         <div class="mt-6 flex justify-end gap-2">

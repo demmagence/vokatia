@@ -2,8 +2,8 @@
     <section class="card p-4">
         <div class="flex items-start justify-between gap-3">
             <div>
-                <h2 class="card-title">Radar Kesenjangan Kompetensi</h2>
-                <p class="text-xs text-slate-500">Periode PKL telah berjalan <strong>{{ $elapsedPercent }}%</strong>. Garis putus-putus = target proporsional.</p>
+                <h1 class="card-title">Radar Kesenjangan Kompetensi</h1>
+                <p class="mt-0.5 text-[0.8125rem] text-ink-muted">Periode PKL berjalan <strong class="tabular-nums">{{ $elapsedPercent }}%</strong>. Garis putus menunjukkan target proporsional.</p>
             </div>
             @can('downloadCertificate', $internship)
                 <a href="{{ route('certificates.download', $internship) }}" class="btn btn-secondary btn-sm shrink-0">
@@ -15,31 +15,31 @@
     </section>
 
     @if ($recommendations->isNotEmpty())
-        <section class="card mt-4 border-amber-200 bg-amber-50/50 p-4">
-            <h2 class="card-title flex items-center gap-2"><x-heroicon-o-light-bulb class="size-5 text-amber-500" /> Rekomendasi Fokus Belajar</h2>
-            <ul class="mt-2 space-y-2">
+        <section class="card mt-4 border-l-[3px] border-l-amber-500 p-4">
+            <h2 class="card-title flex items-center gap-2"><x-heroicon-o-light-bulb class="size-5 text-amber-600" /> Rekomendasi Fokus Belajar</h2>
+            <ul class="mt-2 space-y-2 text-[0.875rem] text-ink">
                 @foreach ($recommendations as $item)
-                    <li class="text-sm text-slate-700">• {{ $item->message }}</li>
+                    <li>• {{ $item->message }}</li>
                 @endforeach
             </ul>
         </section>
     @endif
 
     @if ($summary)
-        <section class="card mt-4 p-4">
-            <h2 class="card-title">Nilai Akhir PKL</h2>
-            <div class="mt-3 grid grid-cols-3 gap-2 text-center">
-                <div class="rounded-xl bg-slate-50 p-3">
-                    <p class="text-lg font-bold text-slate-900">{{ $summary['competency_average'] }}</p>
-                    <p class="text-[11px] text-slate-500">Rata-rata CP</p>
+        <section class="card mt-4 overflow-hidden">
+            <div class="card-header"><h2 class="card-title">Nilai Akhir PKL</h2></div>
+            <div class="grid grid-cols-3 divide-x divide-[#ecefe9] text-center">
+                <div class="p-3.5">
+                    <p class="font-display text-xl font-bold text-ink tabular-nums">{{ $summary['competency_average'] }}</p>
+                    <p class="mt-0.5 text-[0.75rem] text-ink-muted">Rata-rata CP</p>
                 </div>
-                <div class="rounded-xl bg-slate-50 p-3">
-                    <p class="text-lg font-bold text-slate-900">{{ $summary['attitude'] }}</p>
-                    <p class="text-[11px] text-slate-500">Sikap</p>
+                <div class="p-3.5">
+                    <p class="font-display text-xl font-bold text-ink tabular-nums">{{ $summary['attitude'] }}</p>
+                    <p class="mt-0.5 text-[0.75rem] text-ink-muted">Sikap</p>
                 </div>
-                <div class="rounded-xl bg-brand-50 p-3">
-                    <p class="text-lg font-bold text-brand-700">{{ $summary['final'] }}</p>
-                    <p class="text-[11px] text-brand-700">{{ $summary['predicate'] }}</p>
+                <div class="bg-brand-50/60 p-3.5">
+                    <p class="font-display text-xl font-bold text-brand-700 tabular-nums">{{ $summary['final'] }}</p>
+                    <p class="mt-0.5 text-[0.75rem] font-medium text-brand-700">{{ $summary['predicate'] }}</p>
                 </div>
             </div>
         </section>
@@ -48,18 +48,18 @@
     <section class="card mt-4">
         <div class="card-header">
             <h2 class="card-title">Progres per Capaian Pembelajaran</h2>
-            <span class="text-xs text-slate-500">Hanya jurnal disetujui</span>
+            <span class="text-[0.8125rem] text-ink-muted">Jurnal disetujui</span>
         </div>
-        <ul class="divide-y divide-slate-100">
+        <ul class="divide-y divide-[#ecefe9]">
             @foreach ($progress as $row)
                 <li class="px-4 py-3">
                     <div class="flex items-start justify-between gap-3">
                         <div class="min-w-0">
-                            <p class="text-xs font-semibold text-brand-700">{{ $row->code }}</p>
-                            <p class="text-sm text-slate-800">{{ $row->title }}</p>
+                            <p class="cp-code">{{ $row->code }}</p>
+                            <p class="text-[0.875rem] text-ink">{{ $row->title }}</p>
                         </div>
-                        <p class="shrink-0 text-right text-xs text-slate-500 tabular-nums">
-                            <span class="text-sm font-semibold text-slate-900">{{ $row->achieved_hours }}</span>/{{ $row->target_hours }} jam
+                        <p class="shrink-0 text-right text-[0.8125rem] text-ink-muted tabular-nums">
+                            <span class="text-[0.9375rem] font-semibold text-ink">{{ $row->achieved_hours }}</span>/{{ $row->target_hours }} jam
                         </p>
                     </div>
                     <x-progress-bar :value="$row->percentage" :marker="$elapsedPercent" :label="$row->code" class="mt-2" />

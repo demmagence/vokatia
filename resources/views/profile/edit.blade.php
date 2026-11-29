@@ -4,23 +4,23 @@
             <div class="flex items-center gap-4">
                 <x-avatar :user="$user" size="size-16" class="text-lg" />
                 <div class="min-w-0">
-                    <h1 class="truncate text-lg font-semibold text-slate-900">{{ $user->name }}</h1>
-                    <p class="truncate text-sm text-slate-500">{{ $user->email }}</p>
+                    <h1 class="font-display truncate text-lg font-bold text-ink">{{ $user->name }}</h1>
+                    <p class="truncate text-[0.875rem] text-ink-muted">{{ $user->email }}</p>
                     <x-status-badge :status="$user->role" class="mt-1" />
                 </div>
             </div>
 
-            <dl class="mt-5 grid grid-cols-2 gap-3 text-sm">
+            <dl class="mt-5 grid grid-cols-2 gap-3 text-[0.875rem]">
                 @if ($user->studentProfile)
-                    <div><dt class="text-xs text-slate-500">NIS</dt><dd class="font-medium">{{ $user->studentProfile->nis }}</dd></div>
-                    <div><dt class="text-xs text-slate-500">Kelas</dt><dd class="font-medium">{{ $user->studentProfile->class_name }}</dd></div>
-                    <div class="col-span-2"><dt class="text-xs text-slate-500">Jurusan</dt><dd class="font-medium">{{ $user->studentProfile->department->name }}</dd></div>
+                    <div><dt class="text-[0.8125rem] text-ink-muted">NIS</dt><dd class="font-medium tabular-nums">{{ $user->studentProfile->nis }}</dd></div>
+                    <div><dt class="text-[0.8125rem] text-ink-muted">Kelas</dt><dd class="font-medium">{{ $user->studentProfile->class_name }}</dd></div>
+                    <div class="col-span-2"><dt class="text-[0.8125rem] text-ink-muted">Jurusan</dt><dd class="font-medium">{{ $user->studentProfile->department->name }}</dd></div>
                 @endif
                 @if ($user->nip)
-                    <div><dt class="text-xs text-slate-500">NIP</dt><dd class="font-medium">{{ $user->nip }}</dd></div>
+                    <div><dt class="text-[0.8125rem] text-ink-muted">NIP</dt><dd class="font-medium tabular-nums">{{ $user->nip }}</dd></div>
                 @endif
                 @if ($user->company)
-                    <div class="col-span-2"><dt class="text-xs text-slate-500">Perusahaan</dt><dd class="font-medium">{{ $user->company->name }}</dd></div>
+                    <div class="col-span-2"><dt class="text-[0.8125rem] text-ink-muted">Perusahaan</dt><dd class="font-medium">{{ $user->company->name }}</dd></div>
                 @endif
             </dl>
         </section>
@@ -36,11 +36,11 @@
 
             <x-field label="Foto profil" name="avatar" hint="JPG/PNG/WebP, maksimal 1 MB.">
                 <input id="avatar" name="avatar" type="file" accept="image/*" aria-describedby="avatar-hint"
-                       class="block w-full text-sm text-slate-600 file:mr-3 file:rounded-lg file:border-0 file:bg-brand-50 file:px-3 file:py-2 file:text-sm file:font-semibold file:text-brand-700">
+                       class="block w-full text-[0.875rem] text-ink-muted file:mr-3 file:rounded-lg file:border-0 file:bg-brand-50 file:px-3 file:py-2 file:text-[0.8125rem] file:font-semibold file:text-brand-700">
             </x-field>
 
-            <fieldset class="space-y-4 rounded-xl border border-slate-200 p-4">
-                <legend class="px-1 text-sm font-semibold text-slate-700">Ganti kata sandi (opsional)</legend>
+            <fieldset class="space-y-4 rounded-lg border border-[#e2e6e0] p-4">
+                <legend class="px-1 text-[0.875rem] font-semibold text-ink">Ganti kata sandi (opsional)</legend>
                 <x-field label="Kata sandi saat ini" name="current_password">
                     <input id="current_password" name="current_password" type="password" autocomplete="current-password" class="form-input">
                 </x-field>

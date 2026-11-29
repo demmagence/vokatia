@@ -5,13 +5,13 @@
     <div>
         <h1 class="page-title">{{ $title }}</h1>
         @if ($description)
-            <p class="muted">{{ $description }}</p>
+            <p class="muted mt-1">{{ $description }}</p>
         @endif
     </div>
     <div class="flex flex-wrap items-center gap-2">
         {{ $slot }}
         @if ($createRoute)
-            <a href="{{ $createRoute }}" class="btn btn-primary"><x-heroicon-o-plus class="size-5" /> {{ $createLabel }}</a>
+            <a href="{{ $createRoute }}" class="btn btn-primary"><x-heroicon-o-plus class="size-4" /> {{ $createLabel }}</a>
         @endif
     </div>
 </div>

@@ -1,111 +1,90 @@
 <x-layouts.guest title="Masuk">
     @php
         $demoRoles = [
-            ['role' => 'admin', 'label' => 'Admin Pokja PKL', 'desc' => 'Analitik global, master data, laporan', 'icon' => 'heroicon-o-presentation-chart-line', 'tone' => 'bg-violet-100 text-violet-700'],
-            ['role' => 'teacher', 'label' => 'Guru Pembimbing', 'desc' => 'Monitoring siswa & skor kesehatan PKL', 'icon' => 'heroicon-o-academic-cap', 'tone' => 'bg-sky-100 text-sky-700'],
-            ['role' => 'mentor', 'label' => 'Mentor Industri', 'desc' => 'Validasi jurnal & verifikasi dinas luar', 'icon' => 'heroicon-o-building-office-2', 'tone' => 'bg-amber-100 text-amber-700'],
-            ['role' => 'student', 'label' => 'Siswa PKL', 'desc' => 'Presensi GPS, jurnal, radar kompetensi', 'icon' => 'heroicon-o-device-phone-mobile', 'tone' => 'bg-emerald-100 text-emerald-700'],
+            ['role' => 'admin', 'label' => 'Admin Pokja PKL', 'desc' => 'Analitik sekolah, master data, penempatan, dan laporan'],
+            ['role' => 'teacher', 'label' => 'Guru Pembimbing', 'desc' => 'Monitoring siswa bimbingan dan Skor Kesehatan PKL'],
+            ['role' => 'mentor', 'label' => 'Mentor Industri', 'desc' => 'Validasi jurnal harian, dinas luar, dan penilaian akhir'],
+            ['role' => 'student', 'label' => 'Siswa PKL', 'desc' => 'Presensi geofencing, jurnal harian, dan radar kompetensi'],
         ];
     @endphp
 
-    <div class="mx-auto grid min-h-dvh max-w-6xl items-center gap-10 px-4 py-10 lg:grid-cols-2 lg:px-8">
-        {{-- Panel identitas aplikasi --}}
-        <section class="hidden lg:block">
-            <div class="flex items-center gap-3">
-                <span class="flex size-12 items-center justify-center rounded-2xl bg-brand-600 text-white shadow-lg shadow-brand-600/30">
-                    <x-heroicon-s-academic-cap class="size-7" />
+    {{-- Top architectural band menyatu dari y = 0 --}}
+    <header class="relative overflow-hidden bg-forest text-white">
+        <svg class="pointer-events-none absolute inset-0 size-full opacity-15" aria-hidden="true">
+            <defs>
+                <pattern id="vokatia-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+                    <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#94b5af" stroke-width="0.75" />
+                </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#vokatia-grid)" />
+        </svg>
+
+        <div class="relative mx-auto max-w-3xl px-4 pt-10 pb-20 text-center sm:px-6">
+            <div class="inline-flex items-center gap-3">
+                <span class="flex size-10 items-center justify-center rounded-lg bg-brand-600 text-white">
+                    <x-heroicon-s-academic-cap class="size-6" />
                 </span>
-                <div>
-                    <p class="text-2xl font-bold tracking-tight text-slate-900">Vokatia</p>
-                    <p class="text-sm text-slate-500">{{ config('vokatia.school_name') }}</p>
-                </div>
+                <span class="font-display text-2xl font-bold tracking-tight text-white">Vokatia</span>
             </div>
-
-            <h1 class="mt-10 text-4xl leading-tight font-bold tracking-tight text-balance text-slate-900">
-                Monitoring PKL & pemetaan kompetensi siswa SMK, <span class="text-brand-600">end-to-end.</span>
+            <h1 class="font-display mt-5 text-3xl leading-tight font-bold tracking-[-0.03em] text-white sm:text-4xl">
+                Monitoring PKL dan Pemetaan Kompetensi Siswa
             </h1>
-            <p class="mt-4 max-w-lg text-pretty text-slate-600">
-                Setiap jam kerja siswa di industri tercatat, tervalidasi mentor, dan terpetakan ke Capaian Pembelajaran —
-                sehingga sekolah tahu kompetensi mana yang benar-benar terbentuk.
+            <p class="mx-auto mt-3 max-w-xl text-[0.9375rem] text-[#b8ccc8]">
+                {{ config('vokatia.school_name') }}: setiap jam kerja di industri tercatat, tervalidasi mentor, dan terpetakan ke Capaian Pembelajaran.
             </p>
+        </div>
+    </header>
 
-            <ul class="mt-8 space-y-4">
-                @foreach ([
-                    ['heroicon-o-map-pin', 'Smart Geofencing', 'Presensi berbasis radius GPS dengan Haversine Formula di server.'],
-                    ['heroicon-o-chart-pie', 'Skill-Gap Analyzer', 'Radar chart kesenjangan kompetensi dari jurnal yang tervalidasi.'],
-                    ['heroicon-o-lock-closed', 'Anti-Rapel', 'Jurnal terkunci setelah H+2 agar tidak diisi menumpuk di akhir bulan.'],
-                ] as [$icon, $heading, $text])
-                    <li class="flex gap-3">
-                        <span class="flex size-9 shrink-0 items-center justify-center rounded-xl bg-white text-brand-600 shadow-sm ring-1 ring-slate-200">
-                            <x-dynamic-component :component="$icon" class="size-5" />
-                        </span>
-                        <div>
-                            <p class="text-sm font-semibold text-slate-900">{{ $heading }}</p>
-                            <p class="text-sm text-slate-500">{{ $text }}</p>
-                        </div>
-                    </li>
-                @endforeach
-            </ul>
-        </section>
+    <main class="relative z-10 mx-auto -mt-12 max-w-md px-4 pb-12 sm:px-0">
+        <div class="card p-6 sm:p-8">
+            <h2 class="font-display text-xl font-bold text-ink">Masuk ke akun Anda</h2>
+            <p class="muted mt-1">Gunakan email dan kata sandi yang diberikan Pokja PKL.</p>
 
-        {{-- Form login --}}
-        <section class="mx-auto w-full max-w-md">
-            <div class="card p-6 sm:p-8">
-                <div class="mb-6 lg:hidden">
-                    <p class="text-2xl font-bold tracking-tight text-slate-900">Vokatia</p>
-                    <p class="text-sm text-slate-500">{{ config('vokatia.school_name') }}</p>
+            <x-flash />
+
+            <form method="POST" action="{{ route('login.store') }}" class="mt-6 space-y-4">
+                @csrf
+
+                <x-field label="Email" name="email">
+                    <input id="email" name="email" type="email" value="{{ old('email') }}" required autofocus autocomplete="username"
+                           class="form-input" @error('email') aria-invalid="true" aria-describedby="email-error" @enderror>
+                </x-field>
+
+                <x-field label="Kata sandi" name="password">
+                    <input id="password" name="password" type="password" required autocomplete="current-password" class="form-input">
+                </x-field>
+
+                <label class="flex items-center gap-2 text-[0.875rem] text-ink-muted">
+                    <input type="checkbox" name="remember" class="size-4 rounded border-[#cfd6cd] text-brand-600 focus:ring-brand-600">
+                    Ingat saya di perangkat ini
+                </label>
+
+                <button type="submit" class="btn btn-primary w-full">Masuk</button>
+            </form>
+        </div>
+
+        @if ($demoMode)
+            <section class="mt-5 overflow-hidden rounded-xl border border-[#e2e6e0] bg-surface-subtle" aria-labelledby="demo-login-title">
+                <div class="border-b border-[#e2e6e0] px-5 py-3.5">
+                    <h2 id="demo-login-title" class="font-display text-[0.9375rem] font-semibold text-ink">1-Click Demo Quick Login</h2>
+                    <p class="mt-0.5 text-[0.8125rem] text-ink-muted">Mode demo aktif (APP_DEMO=true). Pilih peran untuk masuk dengan data 1 bulan.</p>
                 </div>
 
-                <h2 class="text-lg font-semibold text-slate-900">Masuk ke akun Anda</h2>
-                <p class="muted mt-1">Gunakan email dan kata sandi yang diberikan Pokja PKL.</p>
-
-                <x-flash />
-
-                <form method="POST" action="{{ route('login.store') }}" class="mt-6 space-y-4">
-                    @csrf
-
-                    <x-field label="Email" name="email">
-                        <input id="email" name="email" type="email" value="{{ old('email') }}" required autofocus autocomplete="username"
-                               class="form-input" @error('email') aria-invalid="true" aria-describedby="email-error" @enderror>
-                    </x-field>
-
-                    <x-field label="Kata sandi" name="password">
-                        <input id="password" name="password" type="password" required autocomplete="current-password" class="form-input">
-                    </x-field>
-
-                    <label class="flex items-center gap-2 text-sm text-slate-600">
-                        <input type="checkbox" name="remember" class="size-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500">
-                        Ingat saya di perangkat ini
-                    </label>
-
-                    <button type="submit" class="btn btn-primary w-full">Masuk</button>
-                </form>
-            </div>
-
-            @if ($demoMode)
-                <div class="card mt-5 p-5">
-                    <div class="flex items-center gap-2">
-                        <x-heroicon-o-bolt class="size-5 text-amber-500" />
-                        <h2 class="text-sm font-semibold text-slate-900">1-Click Demo Quick Login</h2>
-                    </div>
-                    <p class="muted mt-1 text-xs">Mode demo aktif (<code>APP_DEMO=true</code>). Pilih peran untuk langsung masuk dengan data dummy 1 bulan.</p>
-
-                    <div class="mt-4 grid grid-cols-2 gap-3">
-                        @foreach ($demoRoles as $demo)
-                            <form method="POST" action="{{ route('demo.login', $demo['role']) }}">
-                                @csrf
-                                <button type="submit" class="group flex h-full w-full flex-col items-start gap-2 rounded-xl border border-slate-200 bg-white p-3 text-left transition hover:border-brand-300 hover:shadow-md focus-visible:outline-2 focus-visible:outline-brand-600">
-                                    <span class="flex size-8 items-center justify-center rounded-lg {{ $demo['tone'] }}">
-                                        <x-dynamic-component :component="$demo['icon']" class="size-4" />
-                                    </span>
-                                    <span class="text-sm font-semibold text-slate-900 group-hover:text-brand-700">{{ $demo['label'] }}</span>
-                                    <span class="text-xs leading-snug text-slate-500">{{ $demo['desc'] }}</span>
-                                </button>
-                            </form>
-                        @endforeach
-                    </div>
+                <div class="divide-y divide-[#e2e6e0]">
+                    @foreach ($demoRoles as $demo)
+                        <form method="POST" action="{{ route('demo.login', $demo['role']) }}">
+                            @csrf
+                            <button type="submit" class="group flex w-full items-center justify-between gap-3 px-5 py-3 text-left transition-[background-color] duration-150 hover:bg-white focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-600">
+                                <div class="min-w-0">
+                                    <p class="text-[0.875rem] font-semibold text-ink group-hover:text-brand-700">{{ $demo['label'] }}</p>
+                                    <p class="truncate text-[0.8125rem] text-ink-muted">{{ $demo['desc'] }}</p>
+                                </div>
+                                <x-heroicon-o-arrow-right class="size-4 shrink-0 text-ink-muted transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-brand-700" />
+                            </button>
+                        </form>
+                    @endforeach
                 </div>
-            @endif
-        </section>
-    </div>
+            </section>
+        @endif
+    </main>
 </x-layouts.guest>

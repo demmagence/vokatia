@@ -4,7 +4,7 @@
     <div class="grid gap-6 lg:grid-cols-2">
         <section class="card p-6">
             <div class="flex items-start gap-4">
-                <span class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600"><x-heroicon-o-table-cells class="size-6" /></span>
+                <x-heroicon-o-table-cells class="mt-0.5 size-6 shrink-0 text-brand-700" />
                 <div>
                     <h2 class="card-title">Rekap Seluruh Siswa (CSV)</h2>
                     <p class="muted mt-1">Satu baris per siswa: jumlah status presensi, jurnal disetujui, jam tervalidasi, dan Skor Kesehatan PKL.</p>
@@ -15,7 +15,7 @@
 
         <section class="card p-6">
             <div class="flex items-start gap-4">
-                <span class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-sky-50 text-sky-600"><x-heroicon-o-calendar-days class="size-6" /></span>
+                <x-heroicon-o-calendar-days class="mt-0.5 size-6 shrink-0 text-brand-700" />
                 <div class="flex-1">
                     <h2 class="card-title">Detail Presensi (CSV)</h2>
                     <p class="muted mt-1">Data di-stream baris per baris sehingga tetap ringan untuk rentang tanggal panjang.</p>
@@ -43,7 +43,7 @@
                 <tbody>
                     @foreach ($internships as $internship)
                         <tr>
-                            <th scope="row" class="font-semibold text-slate-900">{{ $internship->student->name }}</th>
+                            <th scope="row" class="font-semibold text-ink">{{ $internship->student->name }}</th>
                             <td data-label="Perusahaan">{{ $internship->company->name }}</td>
                             <td>
                                 <div class="flex justify-end gap-2">

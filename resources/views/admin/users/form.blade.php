@@ -34,7 +34,7 @@
                 <x-field label="Email" name="email" required>
                     <input id="email" name="email" type="email" value="{{ old('email', $user->email) }}" required class="form-input" autocomplete="off">
                 </x-field>
-                <x-field label="Kata sandi" name="password" :hint="$isEdit ? 'Kosongkan bila tidak diubah.' : 'Min. 8 karakter, huruf & angka.'" :required="! $isEdit">
+                <x-field label="Kata sandi" name="password" :hint="$isEdit ? 'Kosongkan bila tidak diubah.' : 'Min. 8 karakter, huruf dan angka.'" :required="! $isEdit">
                     <input id="password" name="password" type="password" @if (! $isEdit) required @endif minlength="8" class="form-input" autocomplete="new-password" aria-describedby="password-hint">
                 </x-field>
                 <x-field label="Nomor telepon" name="phone">
@@ -45,7 +45,7 @@
             {{-- Field khusus per peran --}}
             <template x-if="role === 'teacher'">
                 <x-field label="NIP" name="nip" required>
-                    <input id="nip" name="nip" value="{{ old('nip', $user->nip) }}" required class="form-input">
+                    <input id="nip" name="nip" value="{{ old('nip', $user->nip) }}" required class="form-input tabular-nums">
                 </x-field>
             </template>
 
@@ -63,7 +63,7 @@
             <template x-if="role === 'student'">
                 <div class="grid gap-4 sm:grid-cols-3">
                     <x-field label="NIS" name="nis" required>
-                        <input id="nis" name="nis" value="{{ old('nis', $profile?->nis) }}" required class="form-input">
+                        <input id="nis" name="nis" value="{{ old('nis', $profile?->nis) }}" required class="form-input tabular-nums">
                     </x-field>
                     <x-field label="Kelas" name="class_name" required>
                         <input id="class_name" name="class_name" value="{{ old('class_name', $profile?->class_name) }}" required class="form-input" placeholder="XII PPLG 1">

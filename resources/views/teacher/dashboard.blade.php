@@ -1,24 +1,26 @@
 <x-layouts.dashboard title="Dashboard Guru Pembimbing">
     <div class="mb-6">
         <h1 class="page-title">Monitoring Siswa Bimbingan</h1>
-        <p class="muted">Diurutkan dari Skor Kesehatan PKL terendah agar siswa yang membutuhkan perhatian langsung terlihat.</p>
+        <p class="muted mt-1">Diurutkan dari Skor Kesehatan PKL terendah agar siswa yang membutuhkan perhatian langsung terlihat.</p>
     </div>
 
     <div class="grid grid-cols-2 gap-4 lg:grid-cols-4">
         <x-stat-card label="Siswa Bimbingan" :value="$summary['students']" icon="heroicon-o-users" />
-        <x-stat-card label="Perusahaan" :value="$summary['companies']" icon="heroicon-o-building-office-2" tone="violet" />
-        <x-stat-card label="Kehadiran Hari Ini" :value="$summary['today_attendance_rate'].'%'" icon="heroicon-o-finger-print" tone="sky" />
-        <x-stat-card label="Siswa Berisiko" :value="$categoryCounts->get('risk', 0)" icon="heroicon-o-exclamation-triangle" tone="rose" hint="Skor kesehatan di bawah {{ config('vokatia.health_thresholds.warning') }}" />
+        <x-stat-card label="Perusahaan" :value="$summary['companies']" icon="heroicon-o-building-office-2" />
+        <x-stat-card label="Kehadiran Hari Ini" :value="$summary['today_attendance_rate'].'%'" icon="heroicon-o-finger-print" />
+        <x-stat-card label="Siswa Berisiko" :value="$categoryCounts->get('risk', 0)" icon="heroicon-o-exclamation-triangle" tone="rose" hint="Skor di bawah {{ config('vokatia.health_thresholds.warning') }}" />
     </div>
 
     <section class="card mt-6">
         <div class="card-header flex-wrap">
             <h2 class="card-title">Daftar Siswa</h2>
-            <nav class="flex flex-wrap gap-2" aria-label="Filter kategori kesehatan">
-                <a href="{{ route('teacher.dashboard') }}" @class(['tab', 'tab-active' => $filter === null])>Semua</a>
-                <a href="{{ route('teacher.dashboard', ['filter' => 'risk']) }}" @class(['tab', 'tab-active' => $filter === 'risk'])>Berisiko ({{ $categoryCounts->get('risk', 0) }})</a>
-                <a href="{{ route('teacher.dashboard', ['filter' => 'warning']) }}" @class(['tab', 'tab-active' => $filter === 'warning'])>Perlu Perhatian ({{ $categoryCounts->get('warning', 0) }})</a>
-                <a href="{{ route('teacher.dashboard', ['filter' => 'healthy']) }}" @class(['tab', 'tab-active' => $filter === 'healthy'])>Sehat ({{ $categoryCounts->get('healthy', 0) }})</a>
+            <nav aria-label="Filter kategori kesehatan">
+                <div class="segmented">
+                    <a href="{{ route('teacher.dashboard') }}" @class(['segmented-item', 'segmented-item-active' => $filter === null])>Semua</a>
+                    <a href="{{ route('teacher.dashboard', ['filter' => 'risk']) }}" @class(['segmented-item', 'segmented-item-active' => $filter === 'risk'])>Berisiko ({{ $categoryCounts->get('risk', 0) }})</a>
+                    <a href="{{ route('teacher.dashboard', ['filter' => 'warning']) }}" @class(['segmented-item', 'segmented-item-active' => $filter === 'warning'])>Perlu Perhatian ({{ $categoryCounts->get('warning', 0) }})</a>
+                    <a href="{{ route('teacher.dashboard', ['filter' => 'healthy']) }}" @class(['segmented-item', 'segmented-item-active' => $filter === 'healthy'])>Sehat ({{ $categoryCounts->get('healthy', 0) }})</a>
+                </div>
             </nav>
         </div>
         <div class="table-wrapper" tabindex="0" role="region" aria-label="Daftar siswa bimbingan beserta skor kesehatan PKL">
@@ -37,13 +39,13 @@
                                 <div class="flex items-center gap-3">
                                     <x-avatar :user="$internship->student" />
                                     <div class="text-left">
-                                        <p class="font-semibold text-slate-900">{{ $internship->student->name }}</p>
-                                        <p class="text-xs text-slate-500">{{ $internship->student->studentProfile->class_name }} · {{ $internship->student->studentProfile->department->code }}</p>
+                                        <p class="font-semibold text-ink">{{ $internship->student->name }}</p>
+                                        <p class="text-[0.8125rem] text-ink-muted">{{ $internship->student->studentProfile->class_name }} · {{ $internship->student->studentProfile->department->code }}</p>
                                     </div>
                                 </div>
                             </th>
-                            <td data-label="Perusahaan"><p>{{ $internship->company->name }}</p><p class="text-xs text-slate-500">{{ $internship->company->city }}</p></td>
-                            <td data-label="Skor"><span class="mr-2 font-bold tabular-nums">{{ $score->score }}</span><x-status-badge :status="$score" /></td>
+                            <td data-label="Perusahaan"><p>{{ $internship->company->name }}</p><p class="text-[0.8125rem] text-ink-muted">{{ $internship->company->city }}</p></td>
+                            <td data-label="Skor"><span class="mr-2 font-bold text-ink tabular-nums">{{ $score->score }}</span><x-status-badge :status="$score" /></td>
                             <td data-label="Kehadiran" class="tabular-nums">{{ round($score->components['attendance'] * 100) }}%</td>
                             <td data-label="Disiplin jurnal" class="tabular-nums">{{ round($score->components['journal_discipline'] * 100) }}%</td>
                             <td data-label="Ketercapaian CP" class="tabular-nums">{{ round($score->components['competency'] * 100) }}%</td>

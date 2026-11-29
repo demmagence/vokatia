@@ -10,7 +10,7 @@ function loadChart() {
     chartPromise ??= import('chart.js').then(({ Chart, registerables }) => {
         Chart.register(...registerables);
         Chart.defaults.font.family = "'Inter Variable', ui-sans-serif, system-ui, sans-serif";
-        Chart.defaults.color = '#64748b';
+        Chart.defaults.color = '#52605c';
 
         return Chart;
     });
@@ -19,11 +19,11 @@ function loadChart() {
 }
 
 const STATUS_COLORS = {
-    present: '#10b981',
-    late: '#f59e0b',
-    offsite: '#0ea5e9',
-    excused: '#a78bfa',
-    absent: '#f43f5e',
+    present: '#0b7a6c',
+    late: '#d97706',
+    offsite: '#0284c7',
+    excused: '#7c3aed',
+    absent: '#e11d48',
 };
 
 /**
@@ -45,8 +45,8 @@ export function radarChart(data) {
                         {
                             label: 'Target Proporsional',
                             data: data.expected,
-                            borderColor: '#94a3b8',
-                            backgroundColor: 'rgba(148, 163, 184, 0.12)',
+                            borderColor: '#52605c',
+                            backgroundColor: 'rgba(82, 96, 92, 0.1)',
                             borderDash: [6, 4],
                             borderWidth: 2,
                             pointRadius: 0,
@@ -54,10 +54,10 @@ export function radarChart(data) {
                         {
                             label: 'Capaian Aktual',
                             data: data.actual,
-                            borderColor: '#0d9488',
-                            backgroundColor: 'rgba(13, 148, 136, 0.25)',
+                            borderColor: '#0b7a6c',
+                            backgroundColor: 'rgba(11, 122, 108, 0.24)',
                             borderWidth: 2,
-                            pointBackgroundColor: '#0d9488',
+                            pointBackgroundColor: '#0b7a6c',
                             pointRadius: 3,
                         },
                     ],
@@ -70,16 +70,16 @@ export function radarChart(data) {
                             min: 0,
                             max: 100,
                             ticks: { stepSize: 25, callback: (value) => `${value}%`, backdropColor: 'transparent', font: { size: 10 } },
-                            pointLabels: { font: { size: 11, weight: '600' }, color: '#334155' },
-                            grid: { color: '#e2e8f0' },
-                            angleLines: { color: '#e2e8f0' },
+                            pointLabels: { font: { size: 11, weight: '600' }, color: '#0f1d1b' },
+                            grid: { color: '#e2e6e0' },
+                            angleLines: { color: '#e2e6e0' },
                         },
                     },
                     plugins: {
                         legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 8 } },
                         tooltip: {
                             callbacks: {
-                                title: (items) => `${data.labels[items[0].dataIndex]} — ${data.titles[items[0].dataIndex]}`,
+                                title: (items) => `${data.labels[items[0].dataIndex]}: ${data.titles[items[0].dataIndex]}`,
                                 label: (ctx) => ` ${ctx.dataset.label}: ${ctx.raw}%`,
                             },
                         },
@@ -142,7 +142,7 @@ export function trendChart(data) {
  * @param {number[]} values
  */
 export function donutChart(labels, values) {
-    const palette = ['#10b981', '#f59e0b', '#0ea5e9', '#a78bfa', '#94a3b8', '#f43f5e'];
+    const palette = ['#0b7a6c', '#d97706', '#0284c7', '#7c3aed', '#64748b', '#e11d48'];
 
     return {
         chart: null,

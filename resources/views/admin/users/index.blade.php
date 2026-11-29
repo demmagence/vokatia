@@ -3,16 +3,18 @@
         <form method="GET" class="relative">
             @if ($role) <input type="hidden" name="role" value="{{ $role->value }}"> @endif
             <label for="search" class="sr-only">Cari pengguna</label>
-            <x-heroicon-o-magnifying-glass class="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-slate-400" />
+            <x-heroicon-o-magnifying-glass class="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-ink-muted" />
             <input id="search" name="search" type="search" value="{{ $search }}" placeholder="Cari nama/email…" class="form-input py-2 pl-9">
         </form>
     </x-page-header>
 
-    <nav class="mb-4 flex flex-wrap gap-2" aria-label="Filter peran">
-        <a href="{{ route('admin.users.index') }}" @class(['tab', 'tab-active' => $role === null])>Semua ({{ $roleCounts->sum() }})</a>
-        @foreach (\App\Enums\UserRole::cases() as $case)
-            <a href="{{ route('admin.users.index', ['role' => $case->value]) }}" @class(['tab', 'tab-active' => $role === $case])>{{ $case->label() }} ({{ $roleCounts[$case->value] ?? 0 }})</a>
-        @endforeach
+    <nav class="mb-4" aria-label="Filter peran">
+        <div class="segmented">
+            <a href="{{ route('admin.users.index') }}" @class(['segmented-item', 'segmented-item-active' => $role === null])>Semua ({{ $roleCounts->sum() }})</a>
+            @foreach (\App\Enums\UserRole::cases() as $case)
+                <a href="{{ route('admin.users.index', ['role' => $case->value]) }}" @class(['segmented-item', 'segmented-item-active' => $role === $case])>{{ $case->label() }} ({{ $roleCounts[$case->value] ?? 0 }})</a>
+            @endforeach
+        </div>
     </nav>
 
     <div class="card">
@@ -25,11 +27,11 @@
                             <th scope="row" class="font-normal">
                                 <div class="flex items-center gap-3 text-left">
                                     <x-avatar :user="$user" />
-                                    <div class="min-w-0"><p class="font-semibold text-slate-900">{{ $user->name }}</p><p class="truncate text-xs text-slate-500">{{ $user->email }}</p></div>
+                                    <div class="min-w-0"><p class="font-semibold text-ink">{{ $user->name }}</p><p class="truncate text-[0.8125rem] text-ink-muted">{{ $user->email }}</p></div>
                                 </div>
                             </th>
                             <td data-label="Peran"><x-status-badge :status="$user->role" /></td>
-                            <td data-label="Keterangan" class="text-slate-600">
+                            <td data-label="Keterangan" class="text-ink-muted">
                                 @if ($user->studentProfile)
                                     NIS {{ $user->studentProfile->nis }} · {{ $user->studentProfile->class_name }} · {{ $user->studentProfile->department->code }}
                                 @elseif ($user->company)
@@ -37,7 +39,7 @@
                                 @elseif ($user->nip)
                                     NIP {{ $user->nip }}
                                 @else
-                                    —
+                                    Tidak ada
                                 @endif
                             </td>
                             <td>

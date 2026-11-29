@@ -29,25 +29,25 @@
                 </x-field>
             </div>
             <x-field label="Toleransi keterlambatan (menit)" name="late_tolerance_minutes" required>
-                <input id="late_tolerance_minutes" name="late_tolerance_minutes" type="number" min="0" max="120" value="{{ old('late_tolerance_minutes', $company->late_tolerance_minutes) }}" required class="form-input">
+                <input id="late_tolerance_minutes" name="late_tolerance_minutes" type="number" min="0" max="120" value="{{ old('late_tolerance_minutes', $company->late_tolerance_minutes) }}" required class="form-input tabular-nums">
             </x-field>
         </div>
 
         <div class="card space-y-4 p-6 lg:col-span-3">
             <div>
                 <h2 class="card-title">Titik pusat & radius geofence</h2>
-                <p class="text-xs text-slate-500">Klik peta untuk memindahkan titik lokasi perusahaan. Lingkaran menunjukkan area presensi yang sah.</p>
+                <p class="text-[0.8125rem] text-ink-muted">Klik peta untuk memindahkan titik lokasi perusahaan. Lingkaran menunjukkan area presensi yang sah.</p>
             </div>
-            <div x-ref="map" class="h-80 w-full rounded-xl bg-slate-100" role="img" aria-label="Peta pemilih lokasi perusahaan"></div>
+            <div x-ref="map" class="h-80 w-full rounded-lg bg-surface-subtle" role="img" aria-label="Peta pemilih lokasi perusahaan"></div>
             <div class="grid grid-cols-3 gap-4">
                 <x-field label="Latitude" name="latitude" required>
-                    <input id="latitude" name="latitude" type="number" step="0.0000001" x-model.number="lat" required class="form-input">
+                    <input id="latitude" name="latitude" type="number" step="0.0000001" x-model.number="lat" required class="form-input tabular-nums">
                 </x-field>
                 <x-field label="Longitude" name="longitude" required>
-                    <input id="longitude" name="longitude" type="number" step="0.0000001" x-model.number="lng" required class="form-input">
+                    <input id="longitude" name="longitude" type="number" step="0.0000001" x-model.number="lng" required class="form-input tabular-nums">
                 </x-field>
                 <x-field label="Radius (m)" name="radius_meters" required>
-                    <input id="radius_meters" name="radius_meters" type="number" min="25" max="1000" x-model.number="radius" required class="form-input">
+                    <input id="radius_meters" name="radius_meters" type="number" min="25" max="1000" x-model.number="radius" required class="form-input tabular-nums">
                 </x-field>
             </div>
             <div class="flex justify-end gap-2 pt-2">

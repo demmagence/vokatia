@@ -2,10 +2,10 @@
     <x-page-header title="Capaian Pembelajaran (CP)" description="Kompetensi per jurusan beserta target jam praktik industri." :create-route="route('admin.competencies.create')" create-label="Tambah CP">
         <form method="GET">
             <label for="department" class="sr-only">Filter jurusan</label>
-            <select id="department" name="department" onchange="this.form.submit()" class="form-input py-2">
+            <select id="department" name="department" onchange="this.form.submit()" class="form-input w-full py-2 sm:w-64">
                 <option value="">Semua jurusan</option>
                 @foreach ($departments as $department)
-                    <option value="{{ $department->id }}" @selected($departmentId === $department->id)>{{ $department->code }} — {{ $department->name }}</option>
+                    <option value="{{ $department->id }}" @selected($departmentId === $department->id)>{{ $department->code }}: {{ $department->name }}</option>
                 @endforeach
             </select>
         </form>
@@ -19,7 +19,7 @@
                     @foreach ($competencies as $competency)
                         <tr>
                             <th scope="row" class="font-semibold whitespace-nowrap text-brand-700">{{ $competency->code }}</th>
-                            <td data-label="CP"><p class="font-medium text-slate-800">{{ $competency->title }}</p><p class="line-clamp-1 text-xs text-slate-500">{{ $competency->description }}</p></td>
+                            <td data-label="CP"><p class="font-medium text-ink">{{ $competency->title }}</p><p class="line-clamp-1 text-[0.8125rem] text-ink-muted">{{ $competency->description }}</p></td>
                             <td data-label="Jurusan">{{ $competency->department->code }}</td>
                             <td data-label="Target" class="tabular-nums">{{ $competency->target_hours }} jam</td>
                             <td data-label="Dipakai" class="tabular-nums">{{ $competency->journals_count }}×</td>

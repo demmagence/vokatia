@@ -46,32 +46,32 @@
 <head>
     <x-head :title="$title" />
 </head>
-<body class="min-h-dvh" x-data="{ sidebar: false }">
+<body class="min-h-dvh bg-surface text-ink" x-data="{ sidebar: false }">
     {{-- Overlay sidebar mobile --}}
-    <div x-cloak x-show="sidebar" x-transition.opacity @click="sidebar = false" class="fixed inset-0 z-30 bg-slate-900/40 lg:hidden"></div>
+    <div x-cloak x-show="sidebar" x-transition.opacity @click="sidebar = false" class="fixed inset-0 z-30 bg-forest/50 lg:hidden"></div>
 
     <aside :class="sidebar ? 'translate-x-0' : '-translate-x-full'"
-           class="fixed inset-y-0 left-0 z-40 flex w-68 -translate-x-full flex-col border-r border-slate-200 bg-white transition-transform lg:translate-x-0">
-        <div class="flex h-16 items-center gap-2.5 border-b border-slate-100 px-5">
-            <span class="flex size-9 items-center justify-center rounded-xl bg-brand-600 text-white">
+           class="fixed inset-y-0 left-0 z-40 flex w-68 -translate-x-full flex-col bg-forest text-white transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] lg:translate-x-0">
+        <div class="flex h-16 items-center gap-3 border-b border-white/10 px-5">
+            <span class="flex size-9 items-center justify-center rounded-lg bg-brand-600 text-white">
                 <x-heroicon-s-academic-cap class="size-5" />
             </span>
-            <div class="leading-tight">
-                <p class="text-base font-bold tracking-tight text-slate-900">Vokatia</p>
-                <p class="text-[11px] text-slate-500">{{ config('vokatia.school_name') }}</p>
+            <div class="min-w-0 leading-tight">
+                <p class="font-display truncate text-lg font-bold tracking-tight text-white">Vokatia</p>
+                <p class="truncate text-[0.75rem] text-[#94b5af]">{{ config('vokatia.school_name') }}</p>
             </div>
         </div>
 
         <nav class="flex-1 space-y-6 overflow-y-auto px-3 py-5" aria-label="Navigasi utama">
             @foreach ($menus as $group => $items)
                 <div>
-                    <p class="mb-2 px-3 text-[11px] font-semibold tracking-wider text-slate-400 uppercase">{{ $group }}</p>
+                    <p class="mb-2 px-3 text-[0.8125rem] font-medium text-[#7fa19b]">{{ $group }}</p>
                     <ul class="space-y-1">
                         @foreach ($items as [$route, $match, $label, $icon])
                             @php $isActive = request()->routeIs($match); @endphp
                             <li>
                                 <a href="{{ route($route) }}" @if ($isActive) aria-current="page" @endif @class(['nav-link', 'nav-link-active' => $isActive])>
-                                    <x-dynamic-component :component="$icon" class="size-5" />
+                                    <x-dynamic-component :component="$icon" class="size-5 shrink-0" />
                                     {{ $label }}
                                 </a>
                             </li>
@@ -81,35 +81,35 @@
             @endforeach
         </nav>
 
-        <div class="border-t border-slate-100 p-3">
-            <a href="{{ route('profile.edit') }}" class="flex items-center gap-3 rounded-xl p-2 hover:bg-slate-50">
+        <div class="border-t border-white/10 p-3">
+            <a href="{{ route('profile.edit') }}" class="flex items-center gap-3 rounded-lg p-2 transition-[background-color] duration-150 hover:bg-white/8">
                 <x-avatar :user="$user" />
                 <div class="min-w-0 flex-1">
-                    <p class="truncate text-sm font-semibold text-slate-800">{{ $user->name }}</p>
-                    <p class="truncate text-xs text-slate-500">{{ $user->role->label() }}</p>
+                    <p class="truncate text-[0.875rem] font-semibold text-white">{{ $user->name }}</p>
+                    <p class="truncate text-[0.75rem] text-[#94b5af]">{{ $user->role->label() }}</p>
                 </div>
             </a>
         </div>
     </aside>
 
     <div class="lg:pl-68">
-        <header class="sticky top-0 z-20 flex h-16 items-center gap-3 border-b border-slate-200 bg-white/90 px-4 backdrop-blur sm:px-6">
+        <header class="sticky top-0 z-20 flex h-16 items-center gap-3 border-b border-[#e2e6e0] bg-white/95 px-4 backdrop-blur sm:px-6">
             <button type="button" @click="sidebar = true" class="btn-ghost btn -ml-2 p-2 lg:hidden" aria-label="Buka menu">
                 <x-heroicon-o-bars-3 class="size-6" />
             </button>
-            <p class="flex-1 truncate text-sm font-semibold text-slate-700">{{ $title }}</p>
+            <p class="font-display flex-1 truncate text-[0.9375rem] font-semibold text-ink">{{ $title }}</p>
 
-            <a href="{{ route('notifications.index') }}" class="relative rounded-full p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-800" aria-label="Notifikasi ({{ $unreadCount }} belum dibaca)">
-                <x-heroicon-o-bell class="size-6" />
+            <a href="{{ route('notifications.index') }}" class="relative rounded-lg p-2 text-ink-muted transition-[background-color,color] duration-150 hover:bg-surface-subtle hover:text-ink" aria-label="Notifikasi ({{ $unreadCount }} belum dibaca)">
+                <x-heroicon-o-bell class="size-5" />
                 @if ($unreadCount > 0)
-                    <span class="absolute top-1 right-1 flex min-w-4 items-center justify-center rounded-full bg-rose-500 px-1 text-[10px] font-bold text-white">{{ $unreadCount > 9 ? '9+' : $unreadCount }}</span>
+                    <span class="absolute top-1 right-1 flex min-w-4 items-center justify-center rounded-full bg-rose-600 px-1 text-[10px] font-bold text-white tabular-nums">{{ $unreadCount > 9 ? '9+' : $unreadCount }}</span>
                 @endif
             </a>
 
             <form method="POST" action="{{ route('logout') }}">
                 @csrf
                 <button class="btn-ghost btn btn-sm" title="Keluar">
-                    <x-heroicon-o-arrow-right-start-on-rectangle class="size-5" />
+                    <x-heroicon-o-arrow-right-start-on-rectangle class="size-4" />
                     <span class="hidden sm:inline">Keluar</span>
                 </button>
             </form>

@@ -16,22 +16,22 @@
 <head>
     <x-head :title="$title" />
 </head>
-<body class="min-h-dvh bg-slate-200/60">
+<body class="min-h-dvh bg-[#e8ece7]">
     {{-- Layout mobile-first: pada layar lebar ditampilkan terpusat seperti aplikasi ponsel. --}}
-    <div class="mx-auto flex min-h-dvh max-w-md flex-col bg-slate-50 shadow-2xl shadow-slate-300/40">
-        <header class="sticky top-0 z-20 bg-gradient-to-br from-brand-600 to-brand-700 px-4 pt-3 pb-4 text-white">
+    <div class="mx-auto flex min-h-dvh max-w-md flex-col bg-surface shadow-xl shadow-forest/8">
+        <header class="sticky top-0 z-20 bg-forest px-4 pt-3.5 pb-4 text-white">
             <div class="flex items-center justify-between gap-3">
                 <div class="flex min-w-0 items-center gap-3">
-                    <x-avatar :user="$user" class="ring-2 ring-white/40" />
+                    <x-avatar :user="$user" class="ring-2 ring-white/25" />
                     <div class="min-w-0">
-                        <p class="truncate text-xs text-brand-100">{{ config('vokatia.school_name') }}</p>
-                        <p class="truncate text-sm font-semibold">{{ $heading ?? $user->name }}</p>
+                        <p class="truncate text-[0.8125rem] text-[#94b5af]">{{ config('vokatia.school_name') }}</p>
+                        <p class="font-display truncate text-[0.9375rem] font-semibold tracking-tight text-white">{{ $heading ?? $user->name }}</p>
                     </div>
                 </div>
-                <a href="{{ route('notifications.index') }}" class="relative rounded-full p-2 hover:bg-white/10" aria-label="Notifikasi ({{ $unreadCount }} belum dibaca)">
-                    <x-heroicon-o-bell class="size-6" />
+                <a href="{{ route('notifications.index') }}" class="relative rounded-lg p-2 text-white/90 transition-[background-color] duration-150 hover:bg-white/10" aria-label="Notifikasi ({{ $unreadCount }} belum dibaca)">
+                    <x-heroicon-o-bell class="size-5" />
                     @if ($unreadCount > 0)
-                        <span class="absolute top-1 right-1 flex min-w-4 items-center justify-center rounded-full bg-rose-500 px-1 text-[10px] font-bold">{{ $unreadCount > 9 ? '9+' : $unreadCount }}</span>
+                        <span class="absolute top-1 right-1 flex min-w-4 items-center justify-center rounded-full bg-rose-500 px-1 text-[10px] font-bold tabular-nums">{{ $unreadCount > 9 ? '9+' : $unreadCount }}</span>
                     @endif
                 </a>
             </div>
@@ -42,14 +42,17 @@
             {{ $slot }}
         </main>
 
-        <nav class="pb-safe fixed inset-x-0 bottom-0 z-30 mx-auto max-w-md border-t border-slate-200 bg-white/95 backdrop-blur" aria-label="Navigasi utama">
+        <nav class="pb-safe fixed inset-x-0 bottom-0 z-30 mx-auto max-w-md border-t border-[#e2e6e0] bg-white/98 backdrop-blur" aria-label="Navigasi utama">
             <ul class="grid grid-cols-5">
                 @foreach ($tabs as $tab)
                     @php $isActive = request()->routeIs($tab['match']); @endphp
                     <li>
                         <a href="{{ route($tab['route']) }}" @if ($isActive) aria-current="page" @endif
-                           @class(['flex flex-col items-center gap-0.5 pt-2.5 pb-1 text-[11px] font-medium transition', 'text-brand-600' => $isActive, 'text-slate-500 hover:text-slate-800' => ! $isActive])>
-                            <x-dynamic-component :component="$isActive ? $tab['active'] : $tab['icon']" class="size-6" />
+                           @class(['relative flex flex-col items-center gap-0.5 pt-2.5 pb-1.5 text-[0.75rem] font-medium transition-[color] duration-150', 'text-brand-700 font-semibold' => $isActive, 'text-ink-muted hover:text-ink' => ! $isActive])>
+                            @if ($isActive)
+                                <span class="absolute top-0 inset-x-4 h-0.5 rounded-b bg-brand-600" aria-hidden="true"></span>
+                            @endif
+                            <x-dynamic-component :component="$isActive ? $tab['active'] : $tab['icon']" class="size-5" />
                             {{ $tab['label'] }}
                         </a>
                     </li>

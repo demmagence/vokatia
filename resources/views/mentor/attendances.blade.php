@@ -1,7 +1,7 @@
 <x-layouts.dashboard title="Verifikasi Dinas Luar">
     <div class="mb-6">
         <h1 class="page-title">Verifikasi Presensi Dinas Luar</h1>
-        <p class="muted">Presensi di luar radius geofence wajib disertai alasan dan foto selfie. Penolakan akan mengubah status menjadi Alpa.</p>
+        <p class="muted mt-1">Presensi di luar radius geofence wajib disertai alasan dan foto selfie. Penolakan akan mengubah status menjadi Alpa.</p>
     </div>
 
     <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
@@ -14,14 +14,14 @@
                     <div class="flex items-center gap-3">
                         <x-avatar :user="$attendance->internship->student" />
                         <div class="min-w-0">
-                            <p class="truncate text-sm font-semibold text-slate-900">{{ $attendance->internship->student->name }}</p>
-                            <p class="text-xs text-slate-500">{{ $attendance->date->translatedFormat('l, d M Y') }} · {{ substr($attendance->check_in, 0, 5) }}</p>
+                            <p class="truncate text-[0.9375rem] font-semibold text-ink">{{ $attendance->internship->student->name }}</p>
+                            <p class="text-[0.8125rem] text-ink-muted tabular-nums">{{ $attendance->date->translatedFormat('l, d M Y') }} · {{ substr($attendance->check_in, 0, 5) }}</p>
                         </div>
                     </div>
-                    <p class="mt-3 flex items-center gap-1.5 text-xs font-medium text-amber-700">
+                    <p class="mt-3 flex items-center gap-1.5 text-[0.8125rem] font-medium text-amber-700 tabular-nums">
                         <x-heroicon-o-map-pin class="size-4" /> {{ number_format($attendance->distance_in_meters, 0, ',', '.') }} m dari {{ $attendance->internship->company->name }}
                     </p>
-                    <p class="mt-2 rounded-lg bg-slate-50 px-3 py-2 text-sm text-slate-700">“{{ $attendance->notes }}”</p>
+                    <p class="mt-2 rounded-lg bg-surface-subtle px-3 py-2 text-[0.875rem] text-ink">“{{ $attendance->notes }}”</p>
 
                     <div class="mt-4 grid grid-cols-2 gap-2">
                         <form method="POST" action="{{ route('mentor.attendances.verify', $attendance) }}">
@@ -37,8 +37,8 @@
                     <form method="POST" action="{{ route('mentor.attendances.verify', $attendance) }}" class="p-6">
                         @csrf
                         <input type="hidden" name="decision" value="reject">
-                        <h2 id="reject-title-{{ $attendance->id }}" class="text-base font-semibold text-slate-900">Tolak presensi dinas luar?</h2>
-                        <p class="mt-1 text-sm text-slate-500">Presensi {{ $attendance->internship->student->name }} akan dicatat sebagai Alpa.</p>
+                        <h2 id="reject-title-{{ $attendance->id }}" class="font-display text-base font-semibold text-ink">Tolak presensi dinas luar?</h2>
+                        <p class="mt-1 text-[0.875rem] text-ink-muted">Presensi {{ $attendance->internship->student->name }} akan dicatat sebagai Alpa.</p>
                         <label for="note-{{ $attendance->id }}" class="form-label mt-4">Alasan penolakan</label>
                         <textarea id="note-{{ $attendance->id }}" name="note" rows="2" required maxlength="300" class="form-input"></textarea>
                         <div class="mt-5 flex justify-end gap-2">

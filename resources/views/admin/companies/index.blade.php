@@ -2,7 +2,7 @@
     <x-page-header title="Perusahaan Mitra" description="Lokasi industri beserta parameter geofencing presensi." :create-route="route('admin.companies.create')" create-label="Tambah perusahaan">
         <form method="GET" class="relative">
             <label for="search" class="sr-only">Cari perusahaan</label>
-            <x-heroicon-o-magnifying-glass class="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-slate-400" />
+            <x-heroicon-o-magnifying-glass class="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-ink-muted" />
             <input id="search" name="search" type="search" value="{{ $search }}" placeholder="Cari nama/kota…" class="form-input py-2 pl-9">
         </form>
     </x-page-header>
@@ -14,10 +14,10 @@
                 <tbody>
                     @foreach ($companies as $company)
                         <tr>
-                            <th scope="row" class="font-normal"><p class="font-semibold text-slate-900">{{ $company->name }}</p><p class="text-xs text-slate-500">{{ $company->industry_sector }}</p></th>
+                            <th scope="row" class="font-normal"><p class="font-semibold text-ink">{{ $company->name }}</p><p class="text-[0.8125rem] text-ink-muted">{{ $company->industry_sector }}</p></th>
                             <td data-label="Kota">{{ $company->city }}</td>
                             <td data-label="Radius" class="tabular-nums">{{ $company->radius_meters }} m</td>
-                            <td data-label="Jam kerja" class="tabular-nums">{{ substr($company->work_start_time, 0, 5) }}–{{ substr($company->work_end_time, 0, 5) }}</td>
+                            <td data-label="Jam kerja" class="tabular-nums">{{ substr($company->work_start_time, 0, 5) }} s.d. {{ substr($company->work_end_time, 0, 5) }}</td>
                             <td data-label="Siswa aktif" class="tabular-nums">{{ $company->active_internships_count }}</td>
                             <td data-label="Mentor" class="tabular-nums">{{ $company->mentors_count }}</td>
                             <td>

@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @import '@fontsource-variable/inter';
+@import '@fontsource-variable/plus-jakarta-sans';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
@@ -11,23 +12,30 @@
 
 /*
 |--------------------------------------------------------------------------
-| Design Token Vokatia
+| Design Token Vokatia Workshop Precision
 |--------------------------------------------------------------------------
 */
 @theme {
+    --font-display: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif;
     --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
 
-    --color-brand-50: #f0fdfa;
-    --color-brand-100: #ccfbf1;
-    --color-brand-200: #99f6e4;
-    --color-brand-300: #5eead4;
-    --color-brand-400: #2dd4bf;
-    --color-brand-500: #14b8a6;
-    --color-brand-600: #0d9488;
-    --color-brand-700: #0f766e;
-    --color-brand-800: #115e59;
-    --color-brand-900: #134e4a;
-    --color-brand-950: #042f2e;
+    --color-surface: #f6f7f5;
+    --color-surface-subtle: #eef1ed;
+    --color-ink: #0f1d1b;
+    --color-ink-muted: #52605c;
+    --color-forest: #0e2623;
+
+    --color-brand-50: #effaf8;
+    --color-brand-100: #d6f2ed;
+    --color-brand-200: #afe5dc;
+    --color-brand-300: #7ad1c4;
+    --color-brand-400: #46b6a7;
+    --color-brand-500: #1b9989;
+    --color-brand-600: #0b7a6c;
+    --color-brand-700: #096156;
+    --color-brand-800: #0b4d45;
+    --color-brand-900: #0e3f39;
+    --color-brand-950: #072623;
 }
 
 @layer base {
@@ -36,7 +44,15 @@
     }
 
     body {
-        @apply bg-slate-50 text-slate-800 antialiased;
+        @apply bg-surface text-ink text-[0.9375rem] leading-relaxed antialiased;
+    }
+
+    h1,
+    h2,
+    h3,
+    .font-display {
+        font-family: var(--font-display);
+        letter-spacing: -0.025em;
     }
 
     [x-cloak] {
@@ -49,39 +65,56 @@
     }
 }
 
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
 @layer components {
     /* ---------- Kartu & tipografi ---------- */
     .card {
-        @apply rounded-2xl border border-slate-200/80 bg-white shadow-sm;
+        @apply rounded-xl border border-[#e2e6e0] bg-white;
     }
 
     .card-header {
-        @apply flex items-center justify-between gap-3 border-b border-slate-100 px-5 py-4;
+        @apply flex items-center justify-between gap-3 border-b border-[#ecefe9] px-5 py-4;
     }
 
     .card-title {
-        @apply text-sm font-semibold text-slate-900;
+        font-family: var(--font-display);
+        @apply text-[1.0625rem] font-semibold tracking-[-0.015em] text-ink;
     }
 
     .page-title {
-        @apply text-xl font-bold tracking-tight text-slate-900 sm:text-2xl;
+        font-family: var(--font-display);
+        @apply text-2xl font-bold tracking-[-0.03em] text-ink sm:text-[1.75rem];
     }
 
     .muted {
-        @apply text-sm text-slate-500;
+        @apply text-[0.875rem] text-ink-muted;
+    }
+
+    /* Tipografi terstruktur untuk kode CP pengganti pil dekoratif */
+    .cp-code {
+        @apply text-[0.8125rem] font-semibold text-brand-700 tabular-nums;
     }
 
     /* ---------- Tombol ---------- */
     .btn {
-        @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50;
+        @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-[0.875rem] font-semibold transition-[background-color,border-color,color,box-shadow,opacity] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50;
     }
 
     .btn-primary {
-        @apply bg-brand-600 text-white shadow-sm hover:bg-brand-700 focus-visible:outline-brand-600;
+        @apply bg-brand-600 text-white hover:bg-brand-700 focus-visible:outline-brand-600;
     }
 
     .btn-secondary {
-        @apply border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 focus-visible:outline-slate-400;
+        @apply border border-[#d4dad2] bg-white text-ink hover:bg-surface-subtle focus-visible:outline-ink-muted;
     }
 
     .btn-danger {
@@ -89,33 +122,46 @@
     }
 
     .btn-ghost {
-        @apply text-slate-600 hover:bg-slate-100;
+        @apply text-ink-muted hover:bg-surface-subtle hover:text-ink;
     }
 
     .btn-sm {
-        @apply px-3 py-1.5 text-xs;
+        @apply px-3 py-1.5 text-[0.8125rem];
     }
 
     /* ---------- Form ---------- */
     .form-label {
-        @apply mb-1.5 block text-sm font-medium text-slate-700;
+        @apply mb-1.5 block text-[0.875rem] font-medium text-ink;
     }
 
     .form-hint {
-        @apply mb-1.5 block text-xs text-slate-500;
+        @apply mb-1.5 block text-[0.8125rem] text-ink-muted;
     }
 
     .form-input {
-        @apply block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 focus:outline-none;
+        @apply block w-full rounded-lg border border-[#cfd6cd] bg-white px-3.5 py-2.5 text-[0.9375rem] text-ink placeholder:text-[#7c8984] transition-[border-color,box-shadow] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 focus:outline-none;
     }
 
     .form-error {
-        @apply mt-1.5 text-xs font-medium text-rose-600;
+        @apply mt-1.5 text-[0.8125rem] font-medium text-rose-600;
     }
 
-    /* ---------- Badge ---------- */
+    /* ---------- Badge semantik ---------- */
     .badge {
-        @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium whitespace-nowrap ring-1 ring-inset;
+        @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[0.75rem] font-medium whitespace-nowrap ring-1 ring-inset;
+    }
+
+    /* ---------- Kontrol Segmented (Filter non-tombol terpisah) ---------- */
+    .segmented {
+        @apply inline-flex flex-wrap items-center gap-0.5 rounded-lg bg-[#e8ece7] p-1;
+    }
+
+    .segmented-item {
+        @apply rounded-md px-3 py-1.5 text-[0.8125rem] font-medium whitespace-nowrap text-ink-muted transition-[background-color,color,box-shadow] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-ink;
+    }
+
+    .segmented-item-active {
+        @apply bg-white text-ink shadow-xs hover:text-ink;
     }
 
     /* ---------- Tabel responsif ----------
@@ -128,23 +174,23 @@
     }
 
     .data-table {
-        @apply w-full border-separate border-spacing-0 text-left text-sm;
+        @apply w-full border-separate border-spacing-0 text-left text-[0.875rem];
     }
 
     .data-table thead th {
-        @apply sticky top-0 z-[1] border-b border-slate-200 bg-slate-50 px-4 py-3 text-xs font-semibold tracking-wide text-slate-500 uppercase;
+        @apply sticky top-0 z-[1] border-b border-[#e2e6e0] bg-[#f1f3ef] px-4 py-3 text-[0.8125rem] font-semibold text-ink-muted;
     }
 
     .data-table tbody td,
     .data-table tbody th {
-        @apply border-b border-slate-100 px-4 py-3 align-middle;
+        @apply border-b border-[#ecefe9] px-4 py-3 align-middle;
     }
 
     .data-table tbody tr:hover > * {
-        @apply bg-slate-50/70;
+        @apply bg-[#f9faf8];
     }
 
-    @container (width < 640px) {
+    @container (width < 460px) {
         .data-table,
         .data-table tbody,
         .data-table tr,
@@ -158,31 +204,31 @@
         }
 
         .data-table tr {
-            @apply mx-3 my-3 overflow-hidden rounded-xl border border-slate-200;
+            @apply mx-3 my-3 overflow-hidden rounded-xl border border-[#e2e6e0];
         }
 
         .data-table tbody td,
         .data-table tbody th {
-            @apply flex items-center justify-between gap-3 border-b border-slate-100 px-4 py-2.5 text-right;
+            @apply flex items-center justify-between gap-3 border-b border-[#ecefe9] px-4 py-2.5 text-right;
         }
 
         .data-table tbody th {
-            @apply bg-slate-50 text-left;
+            @apply bg-[#f1f3ef] text-left;
         }
 
         .data-table tbody td[data-label]::before {
             content: attr(data-label);
-            @apply text-left text-xs font-medium text-slate-500;
+            @apply text-left text-[0.8125rem] font-medium text-ink-muted;
         }
     }
 
     /* ---------- Dialog native ---------- */
     .dialog {
-        @apply m-auto w-[min(32rem,calc(100%-2rem))] rounded-2xl border border-slate-200 bg-white p-0 text-slate-800 shadow-2xl;
+        @apply m-auto w-[min(32rem,calc(100%-2rem))] rounded-xl border border-[#e2e6e0] bg-white p-0 text-ink shadow-2xl;
     }
 
     .dialog::backdrop {
-        background-color: rgb(15 23 42 / 0.5);
+        background-color: rgb(14 38 35 / 0.55);
         backdrop-filter: blur(2px);
         overflow: hidden;
         overscroll-behavior: contain;
@@ -192,21 +238,13 @@
         overscroll-behavior: contain;
     }
 
-    /* ---------- Navigasi ---------- */
+    /* ---------- Navigasi Sidebar (Deep Forest-Ink) ---------- */
     .nav-link {
-        @apply flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900;
+        @apply flex items-center gap-3 rounded-lg px-3 py-2 text-[0.875rem] font-medium text-[#b8ccc8] transition-[background-color,color] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-white/8 hover:text-white;
     }
 
     .nav-link-active {
-        @apply bg-brand-50 text-brand-700 hover:bg-brand-50 hover:text-brand-700;
-    }
-
-    .tab {
-        @apply rounded-full px-3.5 py-1.5 text-xs font-semibold whitespace-nowrap text-slate-600 ring-1 ring-slate-200 transition hover:bg-slate-100;
-    }
-
-    .tab-active {
-        @apply bg-slate-900 text-white ring-slate-900 hover:bg-slate-900;
+        @apply bg-white/12 text-white shadow-[inset_3px_0_0_#2dd4bf] hover:bg-white/12 hover:text-white;
     }
 }
 

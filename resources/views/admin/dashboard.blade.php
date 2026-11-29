@@ -1,13 +1,13 @@
 <x-layouts.dashboard title="Dashboard Analitik">
     <div class="mb-6">
         <h1 class="page-title">Dashboard Analitik PKL</h1>
-        <p class="muted">{{ config('vokatia.school_name') }} · Data per {{ now()->translatedFormat('l, d F Y H:i') }}</p>
+        <p class="muted mt-1">{{ config('vokatia.school_name') }} · Data per {{ now()->translatedFormat('l, d F Y H:i') }}</p>
     </div>
 
     <div class="grid grid-cols-2 gap-4 lg:grid-cols-5">
         <x-stat-card label="Siswa PKL Aktif" :value="$summary['active_internships']" icon="heroicon-o-users" />
-        <x-stat-card label="Perusahaan Mitra" :value="$summary['companies']" icon="heroicon-o-building-office-2" tone="violet" />
-        <x-stat-card label="Kehadiran Hari Ini" :value="$summary['today_attendance_rate'].'%'" icon="heroicon-o-finger-print" tone="sky" />
+        <x-stat-card label="Perusahaan Mitra" :value="$summary['companies']" icon="heroicon-o-building-office-2" />
+        <x-stat-card label="Kehadiran Hari Ini" :value="$summary['today_attendance_rate'].'%'" icon="heroicon-o-finger-print" />
         <x-stat-card label="Jurnal Menunggu" :value="$summary['pending_journals']" icon="heroicon-o-clipboard-document-check" tone="amber" />
         <x-stat-card label="Siswa Berisiko" :value="$categoryCounts->get('risk', 0)" icon="heroicon-o-exclamation-triangle" tone="rose" class="col-span-2 lg:col-span-1" />
     </div>
@@ -31,17 +31,17 @@
         <section class="card">
             <div class="card-header">
                 <h2 class="card-title">Ketercapaian CP per Jurusan</h2>
-                <span class="text-xs text-slate-500">Jam tervalidasi / target</span>
+                <span class="text-[0.8125rem] text-ink-muted">Jam tervalidasi / target</span>
             </div>
             <ul class="space-y-4 p-5">
                 @foreach ($departments as $department)
                     <li>
-                        <div class="mb-1.5 flex items-center justify-between text-sm">
-                            <p><span class="font-semibold text-slate-900">{{ $department->code }}</span> <span class="text-slate-500">{{ $department->name }}</span></p>
-                            <p class="font-semibold tabular-nums">{{ $department->achievement ?? 0 }}%</p>
+                        <div class="mb-1.5 flex items-center justify-between text-[0.875rem]">
+                            <p><span class="cp-code">{{ $department->code }}</span> <span class="text-ink-muted">{{ $department->name }}</span></p>
+                            <p class="font-semibold text-ink tabular-nums">{{ $department->achievement ?? 0 }}%</p>
                         </div>
                         <x-progress-bar :value="$department->achievement ?? 0" :label="$department->code" />
-                        <p class="mt-1 text-xs text-slate-400">{{ $department->students }} siswa aktif</p>
+                        <p class="mt-1 text-[0.8125rem] text-ink-muted tabular-nums">{{ $department->students }} siswa aktif</p>
                     </li>
                 @endforeach
             </ul>
@@ -51,17 +51,17 @@
         <section class="card">
             <div class="card-header">
                 <h2 class="card-title">5 CP dengan Ketercapaian Terendah</h2>
-                <span class="text-xs text-slate-500">Insight link & match kurikulum</span>
+                <span class="text-[0.8125rem] text-ink-muted">Insight link & match</span>
             </div>
             <div class="table-wrapper" tabindex="0" role="region" aria-label="Tabel CP dengan ketercapaian terendah">
                 <table class="data-table">
-                    <thead><tr><th scope="col">CP</th><th scope="col">Rata-rata jam</th><th scope="col">Capaian</th></tr></thead>
+                    <thead><tr><th scope="col">Capaian Pembelajaran</th><th scope="col">Rata-rata jam</th><th scope="col">Capaian</th></tr></thead>
                     <tbody>
                         @foreach ($weakestCompetencies as $competency)
                             <tr>
-                                <th scope="row" class="font-normal"><span class="font-semibold text-brand-700">{{ $competency->code }}</span> <span class="text-slate-600">{{ $competency->title }}</span></th>
+                                <th scope="row" class="font-normal"><span class="cp-code">{{ $competency->code }}</span> <span class="text-ink">{{ $competency->title }}</span></th>
                                 <td data-label="Rata-rata jam" class="tabular-nums">{{ $competency->avg_hours }} / {{ $competency->target_hours }}</td>
-                                <td data-label="Capaian"><span class="badge bg-rose-50 text-rose-700 ring-rose-200">{{ $competency->achievement }}%</span></td>
+                                <td data-label="Capaian"><span class="badge bg-rose-50 text-rose-700 ring-rose-200 tabular-nums">{{ $competency->achievement }}%</span></td>
                             </tr>
                         @endforeach
                     </tbody>
@@ -82,8 +82,8 @@
                             <tr>
                                 <th scope="row" class="font-normal">
                                     <div class="flex items-center gap-3 text-left">
-                                        <span @class(['flex size-7 shrink-0 items-center justify-center rounded-full text-xs font-bold', 'bg-amber-100 text-amber-700' => $index === 0, 'bg-slate-100 text-slate-600' => $index > 0])>{{ $index + 1 }}</span>
-                                        <div><p class="font-semibold text-slate-900">{{ $company->name }}</p><p class="text-xs text-slate-500">{{ $company->city }}</p></div>
+                                        <span @class(['flex size-7 shrink-0 items-center justify-center rounded-full text-[0.8125rem] font-bold tabular-nums', 'bg-amber-100 text-amber-800' => $index === 0, 'bg-surface-subtle text-ink-muted' => $index > 0])>{{ $index + 1 }}</span>
+                                        <div><p class="font-semibold text-ink">{{ $company->name }}</p><p class="text-[0.8125rem] text-ink-muted">{{ $company->city }}</p></div>
                                     </div>
                                 </th>
                                 <td data-label="Siswa" class="tabular-nums">{{ $company->students }}</td>
@@ -99,17 +99,17 @@
         {{-- Siswa perlu perhatian --}}
         <section class="card">
             <div class="card-header"><h2 class="card-title">Siswa Perlu Perhatian</h2></div>
-            <ul class="divide-y divide-slate-100">
+            <ul class="divide-y divide-[#ecefe9]">
                 @forelse ($atRisk as $internship)
                     @php $score = $scores->get($internship->id); @endphp
                     <li>
-                        <a href="{{ route('internships.show', $internship) }}" class="flex items-center gap-3 px-5 py-3 hover:bg-slate-50">
+                        <a href="{{ route('internships.show', $internship) }}" class="flex items-center gap-3 px-5 py-3 transition-[background-color] duration-150 hover:bg-[#f9faf8]">
                             <x-avatar :user="$internship->student" />
                             <div class="min-w-0 flex-1">
-                                <p class="truncate text-sm font-semibold text-slate-900">{{ $internship->student->name }}</p>
-                                <p class="truncate text-xs text-slate-500">{{ $internship->company->name }} · Guru: {{ $internship->teacher->name }}</p>
+                                <p class="truncate text-[0.875rem] font-semibold text-ink">{{ $internship->student->name }}</p>
+                                <p class="truncate text-[0.8125rem] text-ink-muted">{{ $internship->company->name }} · Guru: {{ $internship->teacher->name }}</p>
                             </div>
-                            <span class="font-bold tabular-nums">{{ $score->score }}</span>
+                            <span class="font-bold text-ink tabular-nums">{{ $score->score }}</span>
                             <x-status-badge :status="$score" />
                         </a>
                     </li>
