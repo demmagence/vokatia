@@ -4,10 +4,11 @@ namespace Database\Factories;
 
 use App\Enums\JournalStatus;
 use App\Models\Internship;
+use App\Models\Journal;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends Factory<\App\Models\Journal>
+ * @extends Factory<Journal>
  */
 class JournalFactory extends Factory
 {

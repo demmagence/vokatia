@@ -2,11 +2,12 @@
 
 namespace Database\Factories;
 
+use App\Models\Competency;
 use App\Models\Department;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends Factory<\App\Models\Competency>
+ * @extends Factory<Competency>
  */
 class CompetencyFactory extends Factory
 {

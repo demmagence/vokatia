@@ -3,11 +3,12 @@
 namespace Database\Factories;
 
 use App\Enums\AttendanceStatus;
+use App\Models\Attendance;
 use App\Models\Internship;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends Factory<\App\Models\Attendance>
+ * @extends Factory<Attendance>
  */
 class AttendanceFactory extends Factory
 {
