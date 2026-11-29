@@ -39,6 +39,6 @@ class Competency extends Model
      */
     public function journals(): BelongsToMany
     {
-        return $this->belongsToMany(Journal::class)->withPivot('hours');
+        return $this->belongsToMany(Journal::class, 'journal_competency')->withPivot('hours');
     }
 }

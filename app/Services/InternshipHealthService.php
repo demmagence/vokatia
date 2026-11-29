@@ -160,7 +160,13 @@ class InternshipHealthService
         ];
 
         $weights = config('vokatia.health_weights');
-        $score = (int) round(collect($components)->sum(fn (float $value, string $key) => $value * $weights[$key]));
+        $score = 0.0;
+
+        foreach ($components as $key => $value) {
+            $score += $value * $weights[$key];
+        }
+
+        $score = (int) round($score);
 
         return new HealthScore($score, $this->categorize($score), $components);
     }

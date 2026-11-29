@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
 
@@ -30,6 +31,17 @@ class AppServiceProvider extends ServiceProvider
         $this->configureDates();
         $this->configureRateLimiters();
         $this->configurePasswords();
+        $this->configureViews();
+    }
+
+    /**
+     * Menyuntikkan jumlah notifikasi belum dibaca ke layout (satu query COUNT per halaman).
+     */
+    private function configureViews(): void
+    {
+        View::composer(['components.layouts.student', 'components.layouts.dashboard'], function ($view) {
+            $view->with('unreadCount', auth()->user()?->unreadNotifications()->count() ?? 0);
+        });
     }
 
     /**

@@ -1,12 +1,221 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/inter';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
-@source "../**/*.blade.php";
-@source "../**/*.js";
-@source "../**/*.vue";
+@source '../**/*.blade.php';
+@source '../**/*.js';
+/* Kelas warna badge dikembalikan oleh Enum & DTO (label()/color()), sehingga perlu dipindai. */
+@source '../../app/Enums/*.php';
+@source '../../app/Data/*.php';
 
+/*
+|--------------------------------------------------------------------------
+| Design Token Vokatia
+|--------------------------------------------------------------------------
+*/
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
+
+    --color-brand-50: #f0fdfa;
+    --color-brand-100: #ccfbf1;
+    --color-brand-200: #99f6e4;
+    --color-brand-300: #5eead4;
+    --color-brand-400: #2dd4bf;
+    --color-brand-500: #14b8a6;
+    --color-brand-600: #0d9488;
+    --color-brand-700: #0f766e;
+    --color-brand-800: #115e59;
+    --color-brand-900: #134e4a;
+    --color-brand-950: #042f2e;
+}
+
+@layer base {
+    html {
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+        @apply bg-slate-50 text-slate-800 antialiased;
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+
+    /* Validasi visual hanya setelah pengguna berinteraksi dengan field (:user-invalid). */
+    :where(input, select, textarea):user-invalid {
+        @apply border-rose-400 bg-rose-50/40;
+    }
+}
+
+@layer components {
+    /* ---------- Kartu & tipografi ---------- */
+    .card {
+        @apply rounded-2xl border border-slate-200/80 bg-white shadow-sm;
+    }
+
+    .card-header {
+        @apply flex items-center justify-between gap-3 border-b border-slate-100 px-5 py-4;
+    }
+
+    .card-title {
+        @apply text-sm font-semibold text-slate-900;
+    }
+
+    .page-title {
+        @apply text-xl font-bold tracking-tight text-slate-900 sm:text-2xl;
+    }
+
+    .muted {
+        @apply text-sm text-slate-500;
+    }
+
+    /* ---------- Tombol ---------- */
+    .btn {
+        @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50;
+    }
+
+    .btn-primary {
+        @apply bg-brand-600 text-white shadow-sm hover:bg-brand-700 focus-visible:outline-brand-600;
+    }
+
+    .btn-secondary {
+        @apply border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 focus-visible:outline-slate-400;
+    }
+
+    .btn-danger {
+        @apply bg-rose-600 text-white hover:bg-rose-700 focus-visible:outline-rose-600;
+    }
+
+    .btn-ghost {
+        @apply text-slate-600 hover:bg-slate-100;
+    }
+
+    .btn-sm {
+        @apply px-3 py-1.5 text-xs;
+    }
+
+    /* ---------- Form ---------- */
+    .form-label {
+        @apply mb-1.5 block text-sm font-medium text-slate-700;
+    }
+
+    .form-hint {
+        @apply mb-1.5 block text-xs text-slate-500;
+    }
+
+    .form-input {
+        @apply block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 focus:outline-none;
+    }
+
+    .form-error {
+        @apply mt-1.5 text-xs font-medium text-rose-600;
+    }
+
+    /* ---------- Badge ---------- */
+    .badge {
+        @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium whitespace-nowrap ring-1 ring-inset;
+    }
+
+    /* ---------- Tabel responsif ----------
+     * Wrapper menjadi container query; di bawah 640px tabel berubah menjadi kartu bertumpuk
+     * dan label kolom disuntikkan dari atribut data-label pada setiap sel.
+     */
+    .table-wrapper {
+        @apply overflow-auto;
+        container-type: inline-size;
+    }
+
+    .data-table {
+        @apply w-full border-separate border-spacing-0 text-left text-sm;
+    }
+
+    .data-table thead th {
+        @apply sticky top-0 z-[1] border-b border-slate-200 bg-slate-50 px-4 py-3 text-xs font-semibold tracking-wide text-slate-500 uppercase;
+    }
+
+    .data-table tbody td,
+    .data-table tbody th {
+        @apply border-b border-slate-100 px-4 py-3 align-middle;
+    }
+
+    .data-table tbody tr:hover > * {
+        @apply bg-slate-50/70;
+    }
+
+    @container (width < 640px) {
+        .data-table,
+        .data-table tbody,
+        .data-table tr,
+        .data-table td,
+        .data-table tbody th {
+            display: block;
+        }
+
+        .data-table thead {
+            display: none;
+        }
+
+        .data-table tr {
+            @apply mx-3 my-3 overflow-hidden rounded-xl border border-slate-200;
+        }
+
+        .data-table tbody td,
+        .data-table tbody th {
+            @apply flex items-center justify-between gap-3 border-b border-slate-100 px-4 py-2.5 text-right;
+        }
+
+        .data-table tbody th {
+            @apply bg-slate-50 text-left;
+        }
+
+        .data-table tbody td[data-label]::before {
+            content: attr(data-label);
+            @apply text-left text-xs font-medium text-slate-500;
+        }
+    }
+
+    /* ---------- Dialog native ---------- */
+    .dialog {
+        @apply m-auto w-[min(32rem,calc(100%-2rem))] rounded-2xl border border-slate-200 bg-white p-0 text-slate-800 shadow-2xl;
+    }
+
+    .dialog::backdrop {
+        background-color: rgb(15 23 42 / 0.5);
+        backdrop-filter: blur(2px);
+        overflow: hidden;
+        overscroll-behavior: contain;
+    }
+
+    .dialog:modal {
+        overscroll-behavior: contain;
+    }
+
+    /* ---------- Navigasi ---------- */
+    .nav-link {
+        @apply flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900;
+    }
+
+    .nav-link-active {
+        @apply bg-brand-50 text-brand-700 hover:bg-brand-50 hover:text-brand-700;
+    }
+
+    .tab {
+        @apply rounded-full px-3.5 py-1.5 text-xs font-semibold whitespace-nowrap text-slate-600 ring-1 ring-slate-200 transition hover:bg-slate-100;
+    }
+
+    .tab-active {
+        @apply bg-slate-900 text-white ring-slate-900 hover:bg-slate-900;
+    }
+}
+
+/* Area aman perangkat ber-notch (bottom navigation siswa). */
+.pb-safe {
+    padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+/* Leaflet: penanda perusahaan berbasis divIcon (tanpa file gambar). */
+.company-pin {
+    @apply flex size-9 items-center justify-center rounded-full border-4 border-white bg-brand-600 text-white shadow-lg;
 }

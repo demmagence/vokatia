@@ -1,0 +1,124 @@
+@props(['title' => null])
+
+@php
+    use App\Enums\UserRole;
+
+    $user = auth()->user();
+
+    $menus = match ($user->role) {
+        UserRole::Admin => [
+            'Analitik' => [
+                ['admin.dashboard', 'admin.dashboard', 'Dashboard', 'heroicon-o-squares-2x2'],
+                ['map', 'map', 'Peta Sebaran', 'heroicon-o-map'],
+                ['admin.reports.index', 'admin.reports.*', 'Laporan', 'heroicon-o-document-chart-bar'],
+            ],
+            'Manajemen PKL' => [
+                ['admin.internships.index', 'admin.internships.*', 'Penempatan PKL', 'heroicon-o-briefcase'],
+                ['admin.users.index', 'admin.users.*', 'Pengguna', 'heroicon-o-users'],
+                ['admin.companies.index', 'admin.companies.*', 'Perusahaan Mitra', 'heroicon-o-building-office-2'],
+            ],
+            'Kurikulum' => [
+                ['admin.departments.index', 'admin.departments.*', 'Jurusan', 'heroicon-o-academic-cap'],
+                ['admin.competencies.index', 'admin.competencies.*', 'Capaian Pembelajaran', 'heroicon-o-clipboard-document-list'],
+            ],
+            'Sistem' => [
+                ['admin.activity-logs.index', 'admin.activity-logs.*', 'Log Aktivitas', 'heroicon-o-shield-check'],
+            ],
+        ],
+        UserRole::Teacher => [
+            'Monitoring' => [
+                ['teacher.dashboard', 'teacher.dashboard', 'Siswa Bimbingan', 'heroicon-o-squares-2x2'],
+                ['map', 'map', 'Peta Sebaran', 'heroicon-o-map'],
+            ],
+        ],
+        default => [
+            'Bimbingan' => [
+                ['mentor.dashboard', 'mentor.dashboard', 'Dashboard', 'heroicon-o-squares-2x2'],
+                ['mentor.journals.index', 'mentor.journals.*', 'Validasi Jurnal', 'heroicon-o-clipboard-document-check'],
+                ['mentor.attendances.index', 'mentor.attendances.*', 'Verifikasi Dinas Luar', 'heroicon-o-map-pin'],
+            ],
+        ],
+    };
+@endphp
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <x-head :title="$title" />
+</head>
+<body class="min-h-dvh" x-data="{ sidebar: false }">
+    {{-- Overlay sidebar mobile --}}
+    <div x-cloak x-show="sidebar" x-transition.opacity @click="sidebar = false" class="fixed inset-0 z-30 bg-slate-900/40 lg:hidden"></div>
+
+    <aside :class="sidebar ? 'translate-x-0' : '-translate-x-full'"
+           class="fixed inset-y-0 left-0 z-40 flex w-68 -translate-x-full flex-col border-r border-slate-200 bg-white transition-transform lg:translate-x-0">
+        <div class="flex h-16 items-center gap-2.5 border-b border-slate-100 px-5">
+            <span class="flex size-9 items-center justify-center rounded-xl bg-brand-600 text-white">
+                <x-heroicon-s-academic-cap class="size-5" />
+            </span>
+            <div class="leading-tight">
+                <p class="text-base font-bold tracking-tight text-slate-900">Vokatia</p>
+                <p class="text-[11px] text-slate-500">{{ config('vokatia.school_name') }}</p>
+            </div>
+        </div>
+
+        <nav class="flex-1 space-y-6 overflow-y-auto px-3 py-5" aria-label="Navigasi utama">
+            @foreach ($menus as $group => $items)
+                <div>
+                    <p class="mb-2 px-3 text-[11px] font-semibold tracking-wider text-slate-400 uppercase">{{ $group }}</p>
+                    <ul class="space-y-1">
+                        @foreach ($items as [$route, $match, $label, $icon])
+                            @php $isActive = request()->routeIs($match); @endphp
+                            <li>
+                                <a href="{{ route($route) }}" @if ($isActive) aria-current="page" @endif @class(['nav-link', 'nav-link-active' => $isActive])>
+                                    <x-dynamic-component :component="$icon" class="size-5" />
+                                    {{ $label }}
+                                </a>
+                            </li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endforeach
+        </nav>
+
+        <div class="border-t border-slate-100 p-3">
+            <a href="{{ route('profile.edit') }}" class="flex items-center gap-3 rounded-xl p-2 hover:bg-slate-50">
+                <x-avatar :user="$user" />
+                <div class="min-w-0 flex-1">
+                    <p class="truncate text-sm font-semibold text-slate-800">{{ $user->name }}</p>
+                    <p class="truncate text-xs text-slate-500">{{ $user->role->label() }}</p>
+                </div>
+            </a>
+        </div>
+    </aside>
+
+    <div class="lg:pl-68">
+        <header class="sticky top-0 z-20 flex h-16 items-center gap-3 border-b border-slate-200 bg-white/90 px-4 backdrop-blur sm:px-6">
+            <button type="button" @click="sidebar = true" class="btn-ghost btn -ml-2 p-2 lg:hidden" aria-label="Buka menu">
+                <x-heroicon-o-bars-3 class="size-6" />
+            </button>
+            <p class="flex-1 truncate text-sm font-semibold text-slate-700">{{ $title }}</p>
+
+            <a href="{{ route('notifications.index') }}" class="relative rounded-full p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-800" aria-label="Notifikasi ({{ $unreadCount }} belum dibaca)">
+                <x-heroicon-o-bell class="size-6" />
+                @if ($unreadCount > 0)
+                    <span class="absolute top-1 right-1 flex min-w-4 items-center justify-center rounded-full bg-rose-500 px-1 text-[10px] font-bold text-white">{{ $unreadCount > 9 ? '9+' : $unreadCount }}</span>
+                @endif
+            </a>
+
+            <form method="POST" action="{{ route('logout') }}">
+                @csrf
+                <button class="btn-ghost btn btn-sm" title="Keluar">
+                    <x-heroicon-o-arrow-right-start-on-rectangle class="size-5" />
+                    <span class="hidden sm:inline">Keluar</span>
+                </button>
+            </form>
+        </header>
+
+        <main class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+            <x-flash />
+            {{ $slot }}
+        </main>
+    </div>
+</body>
+</html>
