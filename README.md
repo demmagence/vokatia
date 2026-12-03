@@ -1,7 +1,7 @@
 # Vokatia
 
 **Sistem Monitoring PKL & Pemetaan Kompetensi Siswa SMK — end-to-end.**
-Dibuat untuk *Traspac Competition 2027* (kategori Web/Mobile Apps, tema Pendidikan) dengan **Laravel 12 · Tailwind CSS v4 · MySQL**.
+Dibangun untuk tema Pendidikan (Web/Mobile Apps) dengan **Laravel 12 · Tailwind CSS v4 · MySQL**.
 
 [![CI](https://github.com/wibisanabama/vokatia/actions/workflows/ci.yml/badge.svg)](https://github.com/wibisanabama/vokatia/actions/workflows/ci.yml)
 
@@ -169,4 +169,4 @@ Import siswa massal via CSV · notifikasi push/WhatsApp · tanda tangan digital 
 
 ## Lisensi
 
-Dibuat untuk Traspac Competition 2027. © Vokatia.
+© Vokatia.
